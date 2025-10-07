@@ -1,0 +1,220 @@
+/* Media Library Conversion Buttons */
+.umc-conversion-field,
+.umc-attachment-meta,
+.umc-status-container {
+    padding: 10px 0;
+}
+
+.umc-status-display {
+    margin-bottom: 15px;
+}
+
+.umc-status-success {
+    color: #00a32a;
+    font-weight: 600;
+    display: inline-block;
+    padding: 5px 10px;
+    background: rgba(0, 163, 42, 0.1);
+    border-radius: 3px;
+}
+
+.umc-status-error {
+    color: #d63638;
+    font-weight: 600;
+    display: inline-block;
+    padding: 5px 10px;
+    background: rgba(214, 54, 56, 0.1);
+    border-radius: 3px;
+}
+
+.umc-status-warning {
+    color: #dba617;
+    font-weight: 600;
+    display: inline-block;
+    padding: 5px 10px;
+    background: rgba(219, 166, 23, 0.1);
+    border-radius: 3px;
+}
+
+.umc-status-pending,
+.umc-status-skipped {
+    color: #646970;
+    font-weight: 600;
+    display: inline-block;
+    padding: 5px 10px;
+    background: rgba(100, 105, 112, 0.1);
+    border-radius: 3px;
+}
+
+.umc-status-details {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f6f7f7;
+    border-left: 3px solid #2271b1;
+    font-size: 13px;
+}
+
+.umc-status-details p {
+    margin: 5px 0;
+}
+
+.umc-error-text,
+.umc-skip-reason {
+    color: #d63638;
+    font-size: 12px;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+.umc-action-container {
+    margin-top: 15px;
+}
+
+.umc-convert-btn {
+    display: inline-block;
+    padding: 6px 14px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    transition: all 0.2s ease;
+}
+
+.umc-convert-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.umc-convert-btn.umc-converting {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.umc-convert-small {
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+}
+
+/* Progress Indicator */
+.umc-progress-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin-top: 10px;
+    background: #f0f0f1;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.umc-progress-indicator.umc-success {
+    background: rgba(0, 163, 42, 0.1);
+    color: #00a32a;
+}
+
+.umc-progress-indicator.umc-error {
+    background: rgba(214, 54, 56, 0.1);
+    color: #d63638;
+}
+
+.umc-progress-indicator.umc-warning {
+    background: rgba(219, 166, 23, 0.1);
+    color: #dba617;
+}
+
+.umc-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(0,0,0,0.1);
+    border-top-color: #2271b1;
+    border-radius: 50%;
+    animation: umc-spin 0.6s linear infinite;
+}
+
+.umc-progress-indicator.umc-success .umc-spinner,
+.umc-progress-indicator.umc-error .umc-spinner,
+.umc-progress-indicator.umc-warning .umc-spinner {
+    display: none;
+}
+
+@keyframes umc-spin {
+    to { transform: rotate(360deg); }
+}
+
+.umc-progress-text {
+    font-weight: 500;
+}
+
+/* Media List Table Column */
+.column-umc_conversion {
+    width: 140px;
+}
+
+.umc-not-supported {
+    color: #8c8f94;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* Attachment Edit Page */
+#umc-conversion-meta .inside {
+    padding: 12px;
+}
+
+/* Grid View (Media Modal) */
+.attachment-details .umc-conversion-field {
+    border-top: 1px solid #dcdcde;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+/* Admin Notices */
+.umc-notice {
+    margin: 15px 0;
+    animation: umc-slide-in 0.3s ease;
+}
+
+@keyframes umc-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media screen and (max-width: 782px) {
+    .column-umc_conversion {
+        display: none;
+    }
+
+    .umc-convert-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .umc-status-details {
+        font-size: 12px;
+    }
+}
+
+/* Loading State */
+.umc-converting {
+    position: relative;
+}
+
+.umc-converting::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: umc-spin 0.6s linear infinite;
+}
